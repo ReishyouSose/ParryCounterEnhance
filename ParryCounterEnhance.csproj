@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<!-- 定义路径变量 -->
+	<PropertyGroup>
+		<!-- 游戏托管目录 -->
+		<GameManagedPath>D:\Steam\steamapps\common\Nine Sols\NineSols_Data\Managed</GameManagedPath>
+		<!-- BepInEx 核心目录 -->
+		<BepInExCorePath>C:\Users\Windows11\AppData\Roaming\Thunderstore Mod Manager\DataFolder\NineSols\profiles\Default\BepInEx\core</BepInExCorePath>
+		<!-- 插件输出目录 -->
+		<PluginOutputPath>C:\Users\Windows11\AppData\Roaming\Thunderstore Mod Manager\DataFolder\NineSols\profiles\Default\BepInEx\plugins\Reits-ParryCounterEnhance</PluginOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="0Harmony">
+			<HintPath>$(BepInExCorePath)\0Harmony.dll</HintPath>
+		</Reference>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(GameManagedPath)\Assembly-CSharp.dll</HintPath>
+		</Reference>
+		<Reference Include="BepInEx">
+			<HintPath>$(BepInExCorePath)\BepInEx.dll</HintPath>
+		</Reference>
+		<Reference Include="InControl">
+			<HintPath>$(GameManagedPath)\InControl.dll</HintPath>
+		</Reference>
+		<Reference Include="rcg.rcgmakercore.Runtime">
+			<HintPath>$(GameManagedPath)\rcg.rcgmakercore.Runtime.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine">
+			<HintPath>$(GameManagedPath)\UnityEngine.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>$(GameManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="copy /Y &quot;$(TargetPath)&quot; &quot;$(PluginOutputPath)\$(TargetFileName)&quot;&#xD;&#xA;copy /Y &quot;$(TargetDir)$(TargetName).pdb&quot; &quot;$(PluginOutputPath)\$(TargetName).pdb&quot;" />
+	</Target>
+
+</Project>
