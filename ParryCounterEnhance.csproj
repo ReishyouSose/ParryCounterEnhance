@@ -38,9 +38,4 @@
 			<HintPath>$(GameManagedPath)\UnityEngine.CoreModule.dll</HintPath>
 		</Reference>
 	</ItemGroup>
-
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="copy /Y &quot;$(TargetPath)&quot; &quot;$(PluginOutputPath)\$(TargetFileName)&quot;&#xD;&#xA;copy /Y &quot;$(TargetDir)$(TargetName).pdb&quot; &quot;$(PluginOutputPath)\$(TargetName).pdb&quot;" />
-	</Target>
-
 </Project>

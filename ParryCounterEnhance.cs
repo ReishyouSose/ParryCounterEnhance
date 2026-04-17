@@ -13,7 +13,7 @@ namespace ParryCounterEnhance
     {
         public const string Name = "ParryCounterEnhance";
         public const string Guid = "Reits." + Name;
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.2";
         public static ConfigEntry<bool> AirMultipleCounter;
         public static ConfigEntry<bool> FallWhenCounterAtAir;
         public static ConfigEntry<bool> JumpOrDashBreakCounter;
@@ -22,10 +22,10 @@ namespace ParryCounterEnhance
         {
             new Harmony(Guid).PatchAll();
             var section = "General";
-            AirMultipleCounter = Config.Bind(section, nameof(AirMultipleCounter), true);
-            FallWhenCounterAtAir = Config.Bind(section, nameof(FallWhenCounterAtAir), true);
-            JumpOrDashBreakCounter = Config.Bind(section, nameof(JumpOrDashBreakCounter), true);
-            EnterCounterPrepareEarler = Config.Bind(section, nameof(EnterCounterPrepareEarler), true);
+            AirMultipleCounter = Config.Bind(section, nameof(AirMultipleCounter), true, "Allow Parry Counter in air");
+            FallWhenCounterAtAir = Config.Bind(section, nameof(FallWhenCounterAtAir), true, "Apply normal gravity after an aerial Parry Counter instead of being launched upward");
+            JumpOrDashBreakCounter = Config.Bind(section, nameof(JumpOrDashBreakCounter), true, "Cancel Parry Counter recovery frames with jump or dash");
+            EnterCounterPrepareEarler = Config.Bind(section, nameof(EnterCounterPrepareEarler), true, "Enter Parry Counter prepara state earlier during various animation recovery frames");
         }
 
         [HarmonyPatch(typeof(ParryCounterDefenseState), nameof(ParryCounterDefenseState.Parried)), HarmonyTranspiler]
@@ -131,9 +131,9 @@ namespace ParryCounterEnhance
             return false;
         }
 
-        private static PlayerStateType AllowAirCounter(PlayerStateType state)
+        private static PlayerStateType AllowAirCounter(int state)
         {
-            return AirMultipleCounter.Value ? PlayerStateType.ParryCounterAttack : state;
+            return AirMultipleCounter.Value ? PlayerStateType.ParryCounterAttack : (PlayerStateType)state;
         }
     }
 }
